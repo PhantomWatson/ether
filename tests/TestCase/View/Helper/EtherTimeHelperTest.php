@@ -8,10 +8,11 @@ use Cake\View\View;
 /**
  * Class EtherTimeHelperTest
  * @package App\Test\TestCase\View\Helper
- * @property EtherTimeHelper $EtherTime
  */
 class EtherTimeHelperTest extends TestCase
 {
+    private EtherTimeHelper $EtherTime;
+
     public function setUp(): void
     {
         parent::setUp();

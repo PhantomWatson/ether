@@ -1,11 +1,25 @@
 <?php
+declare(strict_types=1);
+
 /**
  * Test runner bootstrap.
  *
  * Add additional configuration/setup your application needs when running
  * unit tests in this file.
  */
-require dirname(__DIR__) . '/config/bootstrap.php';
 
 use Cake\Cache\Cache;
+use Cake\Core\Configure;
+use Migrations\TestSuite\Migrator;
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+require dirname(__DIR__) . '/config/bootstrap.php';
+
+if (!Configure::read('App.fullBaseUrl')) {
+    Configure::write('App.fullBaseUrl', 'http://localhost');
+}
+
 Cache::disable();
+
+// Build the test database schema from the app's migrations. Fixtures only insert records.
+(new Migrator())->run();

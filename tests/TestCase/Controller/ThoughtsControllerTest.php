@@ -1,25 +1,27 @@
 <?php
 namespace App\Test\TestCase\Controller;
 
-use Cake\TestSuite\IntegrationTestCase;
+use Cake\TestSuite\IntegrationTestTrait;
+use Cake\TestSuite\TestCase;
 
 /**
  * App\Controller\ThoughtsController Test Case
  *
  * @link \App\Controller\ThoughtsController
  */
-class ThoughtsControllerTest extends IntegrationTestCase
+class ThoughtsControllerTest extends TestCase
 {
+    use IntegrationTestTrait;
 
     /**
      * Fixtures
      *
-     * @var array
+     * @var list<string>
      */
-    public $fixtures = [
-        'Thoughts' => 'app.Thoughts',
-        'Users' => 'app.Users',
-        'Comments' => 'app.Comments'
+    protected array $fixtures = [
+        'app.Comments',
+        'app.Thoughts',
+        'app.Users',
     ];
 
     /**
@@ -42,35 +44,5 @@ class ThoughtsControllerTest extends IntegrationTestCase
     {
         $this->get(['controller' => 'Thoughts', 'action' => 'word', 'testword']);
         $this->assertResponseOk();
-    }
-
-    /**
-     * Test add method
-     *
-     * @return void
-     */
-    public function testAdd()
-    {
-        $this->markTestIncomplete('Not implemented yet.');
-    }
-
-    /**
-     * Test edit method
-     *
-     * @return void
-     */
-    public function testEdit()
-    {
-        $this->markTestIncomplete('Not implemented yet.');
-    }
-
-    /**
-     * Test delete method
-     *
-     * @return void
-     */
-    public function testDelete()
-    {
-        $this->markTestIncomplete('Not implemented yet.');
     }
 }

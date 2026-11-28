@@ -1,25 +1,28 @@
 <?php
 namespace App\Test\TestCase\Controller;
 
-use Cake\TestSuite\IntegrationTestCase;
+use Cake\TestSuite\IntegrationTestTrait;
+use Cake\TestSuite\TestCase;
 
 /**
  * App\Controller\PagesController Test Case
  *
  * @link \App\Controller\PagesController
  */
-class PagesControllerTest extends IntegrationTestCase
+class PagesControllerTest extends TestCase
 {
+    use IntegrationTestTrait;
 
     /**
      * Fixtures
      *
-     * @var array
+     * @var list<string>
      */
-    public $fixtures = [
-        'Thoughts' => 'app.Thoughts',
-        'Users' => 'app.Users',
-        'Comments' => 'app.Comments'
+    protected array $fixtures = [
+        'app.Comments',
+        'app.Messages',
+        'app.Thoughts',
+        'app.Users',
     ];
 
     /**
