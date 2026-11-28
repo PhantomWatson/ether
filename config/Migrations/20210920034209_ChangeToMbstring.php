@@ -12,7 +12,7 @@ class ChangeToMbstring extends \Migrations\BaseMigration
      */
     public function up()
     {
-        $this->execute('ALTER DATABASE phanto41_ether CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
+        $this->execute('ALTER DATABASE CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
         $this->execute('ALTER TABLE `users` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;');
         $this->execute('ALTER TABLE `users` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;');
         $this->execute('ALTER TABLE `thoughts` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;');
