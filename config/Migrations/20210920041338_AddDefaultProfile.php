@@ -12,9 +12,6 @@ class AddDefaultProfile extends \Migrations\BaseMigration
      */
     public function up()
     {
-        $table = $this->table('users');
-        $table->changeColumn('profile', 'TEXT_MEDIUM', [
-            'default' => '',
-        ]);
+        // Intentionally empty. This migration originally never applied its change to the users.profile column.
     }
 }
