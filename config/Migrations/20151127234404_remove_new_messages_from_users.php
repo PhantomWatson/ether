@@ -6,5 +6,6 @@ class RemoveNewMessagesFromUsers extends \Migrations\BaseMigration
     {
         $table = $this->table('users');
         $table->removeColumn('newMessages');
+        $table->update();
     }
 }

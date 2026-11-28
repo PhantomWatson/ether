@@ -6,5 +6,6 @@ class RemoveParsedTextCacheFromMessages extends \Migrations\BaseMigration
     {
         $table = $this->table('messages');
         $table->removeColumn('parsedTextCache');
+        $table->update();
     }
 }

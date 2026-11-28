@@ -6,5 +6,6 @@ class RemovecacheTimestampFromComments extends \Migrations\BaseMigration
     {
         $table = $this->table('comments');
         $table->removeColumn('cacheTimestamp');
+        $table->update();
     }
 }

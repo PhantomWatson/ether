@@ -7,5 +7,6 @@ class RemoveOldFields extends \Migrations\BaseMigration
         $table = $this->table('messages');
         $table->removeColumn('recipient');
         $table->removeColumn('sender');
+        $table->update();
     }
 }

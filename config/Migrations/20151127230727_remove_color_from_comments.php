@@ -6,5 +6,6 @@ class RemoveColorFromComments extends \Migrations\BaseMigration
     {
         $table = $this->table('comments');
         $table->removeColumn('color');
+        $table->update();
     }
 }

@@ -6,5 +6,6 @@ class RemoveTimestampFromUsers extends \Migrations\BaseMigration
     {
         $table = $this->table('users');
         $table->removeColumn('timestamp');
+        $table->update();
     }
 }

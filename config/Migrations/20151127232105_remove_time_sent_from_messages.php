@@ -6,5 +6,6 @@ class RemoveTimeSentFromMessages extends \Migrations\BaseMigration
     {
         $table = $this->table('messages');
         $table->removeColumn('timeSent');
+        $table->update();
     }
 }

@@ -6,5 +6,6 @@ class RemoveEditedFromThoughts extends \Migrations\BaseMigration
     {
         $table = $this->table('thoughts');
         $table->removeColumn('edited');
+        $table->update();
     }
 }

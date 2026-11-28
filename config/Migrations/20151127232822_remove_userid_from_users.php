@@ -6,5 +6,6 @@ class RemoveUseridFromUsers extends \Migrations\BaseMigration
     {
         $table = $this->table('users');
         $table->removeColumn('userid');
+        $table->update();
     }
 }

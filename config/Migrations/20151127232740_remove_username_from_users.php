@@ -6,5 +6,6 @@ class RemoveUsernameFromUsers extends \Migrations\BaseMigration
     {
         $table = $this->table('users');
         $table->removeColumn('username');
+        $table->update();
     }
 }

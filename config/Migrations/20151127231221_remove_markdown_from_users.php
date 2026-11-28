@@ -6,5 +6,6 @@ class RemoveMarkdownFromUsers extends \Migrations\BaseMigration
     {
         $table = $this->table('users');
         $table->removeColumn('markdown');
+        $table->update();
     }
 }

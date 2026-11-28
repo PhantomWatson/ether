@@ -6,5 +6,6 @@ class RemoveparsedTextCacheFromComments extends \Migrations\BaseMigration
     {
         $table = $this->table('comments');
         $table->removeColumn('parsedTextCache');
+        $table->update();
     }
 }

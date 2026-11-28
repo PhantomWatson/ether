@@ -6,5 +6,6 @@ class RemoveMarkdownFromMessages extends \Migrations\BaseMigration
     {
         $table = $this->table('messages');
         $table->removeColumn('markdown');
+        $table->update();
     }
 }

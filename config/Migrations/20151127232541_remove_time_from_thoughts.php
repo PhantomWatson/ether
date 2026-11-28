@@ -6,5 +6,6 @@ class RemoveTimeFromThoughts extends \Migrations\BaseMigration
     {
         $table = $this->table('thoughts');
         $table->removeColumn('time');
+        $table->update();
     }
 }

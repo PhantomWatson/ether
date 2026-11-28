@@ -6,5 +6,6 @@ class RemoveUserlevelFromUsers extends \Migrations\BaseMigration
     {
         $table = $this->table('users');
         $table->removeColumn('userlevel');
+        $table->update();
     }
 }

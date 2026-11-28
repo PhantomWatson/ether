@@ -6,5 +6,6 @@ class RemoveCacheTimestampFromMessages extends \Migrations\BaseMigration
     {
         $table = $this->table('messages');
         $table->removeColumn('cacheTimestamp');
+        $table->update();
     }
 }

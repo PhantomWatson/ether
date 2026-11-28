@@ -6,5 +6,6 @@ class RemoveStatusFromMessages extends \Migrations\BaseMigration
     {
         $table = $this->table('messages');
         $table->removeColumn('status');
+        $table->update();
     }
 }

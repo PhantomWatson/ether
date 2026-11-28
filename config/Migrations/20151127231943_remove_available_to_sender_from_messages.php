@@ -6,5 +6,6 @@ class RemoveAvailableToSenderFromMessages extends \Migrations\BaseMigration
     {
         $table = $this->table('messages');
         $table->removeColumn('availableToSender');
+        $table->update();
     }
 }

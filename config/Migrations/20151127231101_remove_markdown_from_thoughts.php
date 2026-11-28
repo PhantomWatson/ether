@@ -6,5 +6,6 @@ class RemoveMarkdownFromThoughts extends \Migrations\BaseMigration
     {
         $table = $this->table('thoughts');
         $table->removeColumn('markdown');
+        $table->update();
     }
 }

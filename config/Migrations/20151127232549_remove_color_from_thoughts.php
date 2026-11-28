@@ -6,5 +6,6 @@ class RemoveColorFromThoughts extends \Migrations\BaseMigration
     {
         $table = $this->table('thoughts');
         $table->removeColumn('color');
+        $table->update();
     }
 }
