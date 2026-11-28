@@ -45,3 +45,7 @@ composer.phar
 .ftpquota
 webroot/error_log
 /config/environment.php
+
+# PHPUnit
+/.phpunit.cache/
+/.phpunit.result.cache
