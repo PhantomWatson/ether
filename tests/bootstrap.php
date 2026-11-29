@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 use Cake\Cache\Cache;
 use Cake\Core\Configure;
+use Cake\Utility\Security;
 use Migrations\TestSuite\Migrator;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
@@ -17,6 +18,11 @@ require dirname(__DIR__) . '/config/bootstrap.php';
 
 if (!Configure::read('App.fullBaseUrl')) {
     Configure::write('App.fullBaseUrl', 'http://localhost');
+}
+
+// The cookie middleware requires a key, which a fresh checkout (such as in CI) doesn't have configured
+if (!Configure::read('Security.cookieKey')) {
+    Configure::write('Security.cookieKey', Security::randomString(64));
 }
 
 Cache::disable();
