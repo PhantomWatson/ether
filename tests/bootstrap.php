@@ -13,6 +13,9 @@ use Cake\Core\Configure;
 use Cake\Utility\Security;
 use Migrations\TestSuite\Migrator;
 
+// Prevents App\Alert\Alert from sending messages to Slack while tests run
+define('PHPUNIT_RUNNING', true);
+
 require dirname(__DIR__) . '/vendor/autoload.php';
 require dirname(__DIR__) . '/config/bootstrap.php';
 
