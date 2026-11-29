@@ -36,7 +36,8 @@
 	},
 	"autoload" : {
 		"psr-4" : {
-			"App\\" : "src"
+			"App\\" : "src",
+			"EtherMarkov\\" : "vendor/phantomwatson/ether-markov/src/EtherMarkov"
 		}
 	},
 	"autoload-dev" : {
