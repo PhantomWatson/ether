@@ -18,7 +18,7 @@ services:
     volumes:
       - ../logs/mysql:${MYSQL_LOG_DIR}
       - ../database:${MYSQL_DATA_DIR}
-      - ./mysql/my.cnf:/etc/mysql/my.cnf
+      - ./mysql/my.cnf:/etc/mysql/conf.d/ether.cnf:ro
       - ./mysql/initdb:/docker-entrypoint-initdb.d:ro
     networks:
       public_net:

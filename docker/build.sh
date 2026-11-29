@@ -20,9 +20,9 @@ fi
 docker-compose up -d --build
 
 # The temporary server used during first-time setup doesn't accept TCP connections, so this waits for setup to finish
-echo "Waiting for MySQL..."
+echo "Waiting for MariaDB..."
 for attempt in {1..60}; do
-    if docker exec ether_mysql mysqladmin ping --host=127.0.0.1 --silent > /dev/null 2>&1; then
+    if docker exec ether_mysql mariadb-admin ping --host=127.0.0.1 --silent > /dev/null 2>&1; then
         break
     fi
     sleep 2
