@@ -127,9 +127,8 @@ class ThoughtsTable extends Table
     {
         return Cache::remember('populatedThoughtwords', function () {
             $populatedThoughtwords = $this
-                ->find('all')
+                ->find('visible')
                 ->select(['word'])
-                ->where(['hidden' => false])
                 ->distinct(['word'])
                 ->orderBy(['word' => 'ASC'])
                 ->all()
@@ -170,14 +169,12 @@ class ThoughtsTable extends Table
     public function getCloud($limit = false)
     {
         return Cache::remember('thoughtwordCloud', function () use ($limit) {
-            $query = $this->find('list',
-            keyField: 'word',
-            valueField: 'count')
+            $query = $this->find('list', keyField: 'word', valueField: 'count')
+                ->find('visible')
                 ->select([
                     'word',
                     'count' => $this->find()->func()->count('*')
                 ])
-                ->where(['hidden' => false])
                 ->groupBy('word')
                 ->orderBy(['count' => 'DESC']);
             if ($limit) {
@@ -198,10 +195,9 @@ class ThoughtsTable extends Table
     public function getWordCount()
     {
         return $this
-            ->find('all')
+            ->find('visible')
             ->select(['word'])
             ->distinct(['word'])
-            ->where(['hidden' => false])
             ->count();
     }
 
@@ -213,10 +209,9 @@ class ThoughtsTable extends Table
     public function getRandomPopulatedThoughtWord()
     {
         /** @var Thought $thought */
-        $thought = $this->find('all')
+        $thought = $this->find('visible')
             ->select(['word'])
             ->orderBy('RAND()')
-            ->where(['hidden' => false])
             ->first();
 
         return $thought->word;
@@ -234,12 +229,9 @@ class ThoughtsTable extends Table
         $thoughtId = $allThoughtIds[$key];
 
         /** @var Thought $thought */
-        $thought = $this->find('all')
+        $thought = $this->find('visible')
             ->select(['id', 'word', 'thought', 'formatted_thought', 'anonymous', 'formatting_key', 'created'])
-            ->where([
-                'Thoughts.id' => $thoughtId,
-                'Thoughts.hidden' => false,
-            ])
+            ->where(['Thoughts.id' => $thoughtId])
             ->contain([
                 'Users' => function ($q) {
                     /** @var Query $q */
@@ -352,7 +344,7 @@ class ThoughtsTable extends Table
     public function getThoughtsAndComments()
     {
         $thoughts = TableRegistry::getTableLocator()->get('Thoughts');
-        $thoughtsQuery = $thoughts->find('all');
+        $thoughtsQuery = $thoughts->find('visible');
         $thoughtsQuery
             ->select([
                 'created' => 'Thoughts.created',
@@ -361,7 +353,6 @@ class ThoughtsTable extends Table
                 'anonymous' => 'Thoughts.anonymous',
                 'comment_id' => 0
             ])
-            ->where(['Thoughts.hidden' => false])
             ->contain([
                 'Users' => [
                     'fields' => ['id', 'color']
@@ -464,7 +455,7 @@ class ThoughtsTable extends Table
      */
     public function getFromWord(string $word): array
     {
-        return $this->find('all')
+        return $this->find('visible')
             ->select([
                 'id',
                 'user_id',
@@ -478,10 +469,7 @@ class ThoughtsTable extends Table
                 'modified',
                 'tts',
             ])
-            ->where([
-                'word' => $word,
-                'hidden' => false,
-            ])
+            ->where(['word' => $word])
             ->orderBy(['Thoughts.created' => 'DESC'])
             ->contain([
                 'Users' => function ($q) {
@@ -698,11 +686,8 @@ class ThoughtsTable extends Table
     public function getPopulation($word)
     {
         return $this
-            ->find('all')
-            ->where([
-                'hidden' => false,
-                'word' => $word,
-            ])
+            ->find('visible')
+            ->where(['word' => $word])
             ->count();
     }
 
@@ -716,9 +701,8 @@ class ThoughtsTable extends Table
     public function countContainingWord(string $word, ?int $excludeThoughtId = null): int
     {
         $query = $this
-            ->find('all')
+            ->find('visible')
             ->where([
-                'Thoughts.hidden' => false,
                 'Thoughts.thought LIKE' => '%' . Thought::getCleanThoughtword($word) . '%',
             ]);
         if ($excludeThoughtId !== null) {
@@ -785,8 +769,8 @@ class ThoughtsTable extends Table
     {
         return Cache::remember('allThoughtIds', function () {
             return $this->find('list')
+                ->find('visible')
                 ->select(['id'])
-                ->where(['hidden' => false])
                 ->toArray();
         }, 'long');
     }
@@ -794,11 +778,11 @@ class ThoughtsTable extends Table
     public function generateFromUser($userId, $blockSize, $chainLength)
     {
         $ids = $this->find('list')
+            ->find('visible')
             ->select(['id'])
             ->where([
                 'user_id' => $userId,
                 'anonymous' => false,
-                'hidden' => false,
             ])
             ->orderBy('rand()')
             ->toArray();
@@ -825,8 +809,8 @@ class ThoughtsTable extends Table
     public function generateFromAll($limit, $blockSize, $chainLength)
     {
         $ids = $this->find('list')
+            ->find('visible')
             ->select(['id'])
-            ->where(['hidden' => false])
             ->orderBy('rand()')
             ->limit($limit)
             ->toArray();
@@ -913,12 +897,23 @@ class ThoughtsTable extends Table
     public function findWithQuestions(Query $query, array $options)
     {
         return $query
-            ->where(['hidden' => false])
+            ->find('visible')
             ->where(function (QueryExpression $exp) {
                 return $exp
                     ->like('thought', '%?%');
             }
         );
+    }
+
+    /**
+     * Selects non-hidden thoughts
+     *
+     * @param Query $query
+     * @return Query
+     */
+    public function findVisible(Query $query)
+    {
+        return $query->where(['hidden' => false]);
     }
 
     /**

@@ -187,12 +187,10 @@ class UsersTable extends Table
                     /** @var Query $q */
 
                     return $q
+                        ->find('visible')
                         ->select(['id', 'word', 'user_id'])
                         ->distinct(['word'])
-                        ->where([
-                            'anonymous' => false,
-                            'hidden' => false,
-                        ])
+                        ->where(['anonymous' => false])
                         ->orderBy([
                             'word' => 'ASC',
                             'created' => 'DESC'
