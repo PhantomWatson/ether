@@ -19,5 +19,16 @@ fi
 
 docker-compose up -d --build
 
+# The temporary server used during first-time setup doesn't accept TCP connections, so this waits for setup to finish
+echo "Waiting for MySQL..."
+for attempt in {1..60}; do
+    if docker exec ether_mysql mysqladmin ping --host=127.0.0.1 --silent > /dev/null 2>&1; then
+        break
+    fi
+    sleep 2
+done
+
+docker exec ether_mysql /docker-entrypoint-initdb.d/create-test-database.sh
+
 docker exec ether_apache chown -R root:www-data /usr/local/apache2/logs
 docker exec ether_php chown -R root:www-data /usr/local/etc/logs

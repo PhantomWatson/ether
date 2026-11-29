@@ -19,6 +19,7 @@ services:
       - ../logs/mysql:${MYSQL_LOG_DIR}
       - ../database:${MYSQL_DATA_DIR}
       - ./mysql/my.cnf:/etc/mysql/my.cnf
+      - ./mysql/initdb:/docker-entrypoint-initdb.d:ro
     networks:
       public_net:
         ipv4_address: ${MYSQL_IP}
@@ -30,6 +31,7 @@ services:
       - MYSQL_CONTAINER_GROUP=${MYSQL_CONTAINER_GROUP}
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_TEST_DATABASE=${MYSQL_TEST_DATABASE}
       - MYSQL_USER=${MYSQL_USER}
       - MYSQL_PASSWORD=${MYSQL_PASSWORD}
       - MYSQL_TCP_PORT=3306
@@ -98,6 +100,7 @@ services:
     environment:
       - APACHE_EXPOSED_PORT=${APACHE_EXPOSED_PORT}
       - APACHE_IP=${APACHE_IP}
+      - DATABASE_TEST_URL=mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@mysql:3306/${MYSQL_TEST_DATABASE}?encoding=utf8mb4&timezone=UTC
       - MYSQL_IP=${MYSQL_IP}
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MYSQL_ROOT_USER=${MYSQL_ROOT_USER}
