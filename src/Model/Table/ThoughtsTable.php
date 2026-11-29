@@ -452,7 +452,7 @@ class ThoughtsTable extends Table
         $results = $this
             ->findByUserIdAndThought($userId, $thought)
             ->select(['id'])
-            ->orderBy(['Thought.created' => 'DESC'])
+            ->orderBy(['Thoughts.created' => 'DESC'])
             ->first()
             ->toArray();
         return isset($results['Thought']['id']) ? $results['Thought']['id'] : false;
