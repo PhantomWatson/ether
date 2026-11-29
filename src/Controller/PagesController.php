@@ -116,7 +116,7 @@ class PagesController extends AppController
 
         /** @var UsersTable $usersTable */
         $usersTable = TableRegistry::getTableLocator()->get('Users');
-        $totalThinkers = $usersTable->find('all')->count();
+        $totalThinkers = $usersTable->find('all')->count() || 1; // Avoid divide by zero errors
         $stats['Thinkers'] = $totalThinkers;
         $stats['Thinkers who have posted thoughts'] = $this->getThinkerPercent(
             $usersTable->getActiveThinkerCount(),
