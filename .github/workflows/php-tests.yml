@@ -1,0 +1,58 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - dev
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  phpunit:
+    name: PHPUnit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      # Credentials for the throwaway database service below, which only exists while this job runs
+      DATABASE_TEST_URL: mysql://ether_test:ether_test@127.0.0.1:3306/test_ether?encoding=utf8mb4&timezone=UTC
+
+    services:
+      mysql:
+        # Matches the version in docker/mysql/Dockerfile
+        image: mariadb:10.11.20
+        env:
+          MYSQL_DATABASE: test_ether
+          MYSQL_PASSWORD: ether_test
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+          MYSQL_USER: ether_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-retries=20
+          --health-timeout=5s
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          coverage: none
+          extensions: curl, intl, mbstring, pdo_mysql, simplexml
+          php-version: "8.5"
+
+      # This also creates config/app_local.php, which reads DATABASE_TEST_URL
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Run tests
+        run: vendor/bin/phpunit

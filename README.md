@@ -25,4 +25,4 @@ The PHP container sets `DATABASE_TEST_URL`, which configures the `test` database
 doesn't read that variable, add `'url' => env('DATABASE_TEST_URL', null),` to its `test` connection.
 
 GitHub Actions runs the tests on pull requests and on pushes to `dev` and `master`
-(see `.github/workflows/tests.yml`).
+(see `.github/workflows/php-tests.yml`).
