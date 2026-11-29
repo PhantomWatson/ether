@@ -330,7 +330,7 @@ class ThoughtsTable extends Table
         $combinedQuery->counter(function ($query) {
             $comments = TableRegistry::getTableLocator()->get('Comments');
 
-            return $comments->find('all')->count() + $this->find('all')->count();
+            return $comments->find('visible')->count() + $this->find('visible')->count();
         });
 
         return $combinedQuery;

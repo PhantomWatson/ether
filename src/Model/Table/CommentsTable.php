@@ -5,6 +5,7 @@ use App\Alert\CommentAlert;
 use App\Model\Entity\Comment;
 use App\Model\Entity\Thought;
 use Cake\Event\Event;
+use Cake\ORM\Query;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
 use Cake\ORM\TableRegistry;
@@ -149,5 +150,18 @@ class CommentsTable extends Table
         }
 
         return $query->count();
+    }
+
+    /**
+     * Selects comments on non-hidden thoughts
+     *
+     * @param Query $query
+     * @return Query
+     */
+    public function findVisible(Query $query): Query
+    {
+        return $query->matching('Thoughts', function (Query $q) {
+            return $q->where(['Thoughts.hidden' => false]);
+        });
     }
 }
