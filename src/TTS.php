@@ -9,8 +9,9 @@ use Google\ApiCore\ApiException;
 use Google\ApiCore\ValidationException;
 use Google\Cloud\TextToSpeech\V1\AudioConfig;
 use Google\Cloud\TextToSpeech\V1\AudioEncoding;
+use Google\Cloud\TextToSpeech\V1\Client\TextToSpeechClient;
 use Google\Cloud\TextToSpeech\V1\SynthesisInput;
-use Google\Cloud\TextToSpeech\V1\TextToSpeechClient;
+use Google\Cloud\TextToSpeech\V1\SynthesizeSpeechRequest;
 use Google\Cloud\TextToSpeech\V1\VoiceSelectionParams;
 
 class TTS
@@ -51,12 +52,13 @@ class TTS
         $input = new SynthesisInput();
         $input->setText($text);
 
+        $request = new SynthesizeSpeechRequest()
+            ->setInput($input)
+            ->setVoice($this->getVoice())
+            ->setAudioConfig($this->getAudioConfig());
+
         try {
-            $resp = $this->getClient()->synthesizeSpeech(
-                $input,
-                $this->getVoice(),
-                $this->getAudioConfig()
-            );
+            $resp = $this->getClient()->synthesizeSpeech($request);
         } catch (ApiException $e) {
             Log::error("Error synthesizing TTS file $filename");
             Log::error($e->getMessage());
