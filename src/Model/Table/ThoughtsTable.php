@@ -432,21 +432,21 @@ class ThoughtsTable extends Table
     }
 
     /**
-     * Checks to see if the thought in $this->request->data is already in the database
+     * Checks to see if this user has already posted this thought
      *
      * @param int $userId User ID
      * @param string $thought Thought text
-     * @return int|boolean Either the ID of the existing thought or FALSE
+     * @return int|false Either the ID of the most recent matching thought or FALSE
      */
-    public function isDuplicate($userId, $thought)
+    public function isDuplicate($userId, $thought): int|false
     {
-        $results = $this
+        $result = $this
             ->findByUserIdAndThought($userId, $thought)
             ->select(['id'])
             ->orderBy(['Thoughts.created' => 'DESC'])
-            ->first()
-            ->toArray();
-        return isset($results['Thought']['id']) ? $results['Thought']['id'] : false;
+            ->first();
+
+        return $result?->id ?? false;
     }
 
     /**
