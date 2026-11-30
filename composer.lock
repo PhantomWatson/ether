@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f0ba7df86b393f3585469fb3ce445acd",
+    "content-hash": "7e4e5ec544948774092306041c5b7305",
     "packages": [
         {
             "name": "alek13/slack",
@@ -880,21 +880,21 @@
         },
         {
             "name": "google/cloud-text-to-speech",
-            "version": "v1.12.2",
+            "version": "v2.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/google-cloud-php-text-to-speech.git",
-                "reference": "6d50a1dafb5bd3e1fbdf0a1ddbaffc0565f29c51"
+                "reference": "675824631b5731f55acc8208dab5c885adb640da"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/google-cloud-php-text-to-speech/zipball/6d50a1dafb5bd3e1fbdf0a1ddbaffc0565f29c51",
-                "reference": "6d50a1dafb5bd3e1fbdf0a1ddbaffc0565f29c51",
+                "url": "https://api.github.com/repos/googleapis/google-cloud-php-text-to-speech/zipball/675824631b5731f55acc8208dab5c885adb640da",
+                "reference": "675824631b5731f55acc8208dab5c885adb640da",
                 "shasum": ""
             },
             "require": {
-                "google/gax": "^1.36.0",
-                "php": "^8.0"
+                "google/gax": "^1.38.0",
+                "php": "^8.2"
             },
             "require-dev": {
                 "google/cloud-core": "^1.52.7",
@@ -925,9 +925,10 @@
             ],
             "description": "Cloud Text-to-Speech Client for PHP",
             "support": {
-                "source": "https://github.com/googleapis/google-cloud-php-text-to-speech/tree/v1.12.2"
+                "source": "https://github.com/googleapis/google-cloud-php-text-to-speech/tree/v2.9.0"
             },
-            "time": "2024-12-12T21:15:35+00:00"
+            "time": "2026-10-28T01:51:30+00:00",
+            "published-time": "2026-10-28T02:17:32+00:00"
         },
         {
             "name": "google/common-protos",
@@ -8421,5 +8422,5 @@
         "ext-json": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

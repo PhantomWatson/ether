@@ -14,7 +14,7 @@
 		"cakephp/migrations": "^5.0",
 		"cakephp/plugin-installer": "^2.0",
 		"flesler/jquery.scrollto": "*",
-		"google/cloud-text-to-speech": "^1.4",
+		"google/cloud-text-to-speech": "^2.9.0",
 		"league/commonmark": "*",
 		"mobiledetect/mobiledetectlib": "^4.8.03",
 		"phantomwatson/ether-markov": "*",
