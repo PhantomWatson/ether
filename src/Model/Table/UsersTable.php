@@ -13,7 +13,6 @@ use Cake\ORM\Query;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
 use Cake\Routing\Router;
-use Cake\Utility\Hash;
 use Cake\Utility\Security;
 use Cake\Validation\Validator;
 
@@ -338,28 +337,13 @@ class UsersTable extends Table
      */
     public function getOnlyPostedThoughtsCount(): int
     {
-        // Couldn't manage to accomplish this with a single query :(
-        $usersWithComments = $this
-            ->find()
-            ->select(['Users.id'])
-            ->distinct('Users.id')
-            ->matching('Comments');
-        $usersWithSendMessages = $this
-            ->find()
-            ->select(['Users.id'])
-            ->distinct('Users.id')
-            ->matching('SentMessages');
-
         return $this
             ->find()
             ->select(['Users.id'])
             ->distinct(['Users.id'])
             ->matching('Thoughts')
-            ->where(function (QueryExpression $exp) use ($usersWithComments, $usersWithSendMessages) {
-                return $exp
-                    ->notIn('Users.id', Hash::extract($usersWithComments->toArray(), '{n}.id'))
-                    ->notIn('Users.id', Hash::extract($usersWithSendMessages->toArray(), '{n}.id'));
-            })
+            ->notMatching('Comments')
+            ->notMatching('SentMessages')
             ->count();
     }
 
@@ -370,28 +354,13 @@ class UsersTable extends Table
      */
     public function getOnlyPostedCommentsCount(): int
     {
-        // Couldn't manage to accomplish this with a single query :(
-        $usersWithThoughts = $this
-            ->find()
-            ->select(['Users.id'])
-            ->distinct('Users.id')
-            ->matching('Thoughts');
-        $usersWithSendMessages = $this
-            ->find()
-            ->select(['Users.id'])
-            ->distinct('Users.id')
-            ->matching('SentMessages');
-
         return $this
             ->find()
             ->select(['Users.id'])
             ->distinct(['Users.id'])
             ->matching('Comments')
-            ->where(function (QueryExpression $exp) use ($usersWithThoughts, $usersWithSendMessages) {
-                return $exp
-                    ->notIn('Users.id', Hash::extract($usersWithThoughts->toArray(), '{n}.id'))
-                    ->notIn('Users.id', Hash::extract($usersWithSendMessages->toArray(), '{n}.id'));
-            })
+            ->notMatching('Thoughts')
+            ->notMatching('SentMessages')
             ->count();
     }
 
@@ -402,28 +371,13 @@ class UsersTable extends Table
      */
     public function getOnlySentMessagesCount(): int
     {
-        // Couldn't manage to accomplish this with a single query :(
-        $usersWithThoughts = $this
-            ->find()
-            ->select(['Users.id'])
-            ->distinct('Users.id')
-            ->matching('Thoughts');
-        $usersWithComments = $this
-            ->find()
-            ->select(['Users.id'])
-            ->distinct('Users.id')
-            ->matching('Comments');
-
         return $this
             ->find()
             ->select(['Users.id'])
             ->distinct(['Users.id'])
             ->matching('SentMessages')
-            ->where(function (QueryExpression $exp) use ($usersWithThoughts, $usersWithComments) {
-                return $exp
-                    ->notIn('Users.id', Hash::extract($usersWithThoughts->toArray(), '{n}.id'))
-                    ->notIn('Users.id', Hash::extract($usersWithComments->toArray(), '{n}.id'));
-            })
+            ->notMatching('Thoughts')
+            ->notMatching('Comments')
             ->count();
     }
 
@@ -434,33 +388,13 @@ class UsersTable extends Table
      */
     public function getInactiveCount(): int
     {
-        // Couldn't manage to accomplish this with a single query :(
-        $usersWithThoughts = $this
-            ->find()
-            ->select(['Users.id'])
-            ->distinct('Users.id')
-            ->matching('Thoughts');
-        $usersWithComments = $this
-            ->find()
-            ->select(['Users.id'])
-            ->distinct('Users.id')
-            ->matching('Comments');
-        $usersWithSentMessages = $this
-            ->find()
-            ->select(['Users.id'])
-            ->distinct('Users.id')
-            ->matching('SentMessages');
-
         return $this
             ->find()
             ->select(['Users.id'])
             ->distinct(['Users.id'])
-            ->where(function (QueryExpression $exp) use ($usersWithThoughts, $usersWithComments, $usersWithSentMessages) {
-                return $exp
-                    ->notIn('Users.id', Hash::extract($usersWithThoughts->toArray(), '{n}.id'))
-                    ->notIn('Users.id', Hash::extract($usersWithComments->toArray(), '{n}.id'))
-                    ->notIn('Users.id', Hash::extract($usersWithSentMessages->toArray(), '{n}.id'));
-            })
+            ->notMatching('Thoughts')
+            ->notMatching('Comments')
+            ->notMatching('SentMessages')
             ->count();
     }
 
