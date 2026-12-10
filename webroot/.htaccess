@@ -2,9 +2,9 @@
     RewriteEngine On
 
     # Redirect www and other noncanonical subdomains to non-www
-    RewriteCond %{HTTP_HOST} ^www\.theether\.com [NC]
-    RewriteCond %{HTTP_HOST} ^ether\.phantomwatson\.com$ [OR]
-    RewriteCond %{HTTP_HOST} ^www\.ether\.phantomwatson\.com$
+    RewriteCond %{HTTP_HOST} ^www\.theether\.com [NC,OR]
+    RewriteCond %{HTTP_HOST} ^ether\.phantomwatson\.com [NC,OR]
+    RewriteCond %{HTTP_HOST} ^www\.ether\.phantomwatson\.com [NC]
     RewriteRule ^(.*)$ "https\:\/\/theether\.com\/$1" [R=301,L]
 
     # Redirect HTTP to HTTPS
